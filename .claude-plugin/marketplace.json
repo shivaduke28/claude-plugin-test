@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "claude-plugin-test",
+  "description": "Claude plugin testing marketplace",
+  "owner": {
+    "name": "shivaduke28"
+  },
+  "plugins": [
+    {
+      "name": "debug-env",
+      "description": "Debug MCP server that returns environment variables",
+      "source": "./plugins/debug-env",
+      "category": "productivity",
+      "keywords": ["debug", "test", "env"]
+    }
+  ]
+}

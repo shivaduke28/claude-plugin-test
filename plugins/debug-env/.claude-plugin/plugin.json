@@ -1,0 +1,9 @@
+{
+  "name": "debug-env",
+  "version": "0.1.0",
+  "description": "Debug MCP server that returns environment variables",
+  "author": {
+    "name": "shivaduke28"
+  },
+  "mcpServers": "./.mcp.json"
+}
