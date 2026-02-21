@@ -1,0 +1,12 @@
+{
+  "name": "@shivaduke28/debug-env-mcp",
+  "version": "0.1.0",
+  "description": "Debug MCP server that returns environment variables",
+  "type": "module",
+  "bin": {
+    "debug-env-mcp": "./server.mjs"
+  },
+  "files": [
+    "server.mjs"
+  ]
+}
