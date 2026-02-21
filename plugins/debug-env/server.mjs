@@ -4,8 +4,7 @@ import { createInterface } from "readline";
 const rl = createInterface({ input: process.stdin });
 
 function send(msg) {
-  const json = JSON.stringify(msg);
-  process.stdout.write(`Content-Length: ${Buffer.byteLength(json)}\r\n\r\n${json}`);
+  process.stdout.write(JSON.stringify(msg) + "\n");
 }
 
 function handle(req) {
@@ -13,7 +12,7 @@ function handle(req) {
     return {
       protocolVersion: "2024-11-05",
       capabilities: { tools: {} },
-      serverInfo: { name: "debug-env", version: "0.1.0" },
+      serverInfo: { name: "debug-env", version: "0.1.1" },
     };
   }
   if (req.method === "notifications/initialized") {
@@ -42,7 +41,6 @@ function handle(req) {
               PWD: process.cwd(),
               NODE: process.execPath,
               NODE_VERSION: process.version,
-              argv: process.argv,
             },
             null,
             2
@@ -54,18 +52,15 @@ function handle(req) {
   return { error: { code: -32601, message: "Method not found" } };
 }
 
-let buffer = "";
-
 rl.on("line", (line) => {
-  buffer += line;
+  if (!line.trim()) return;
   try {
-    const req = JSON.parse(buffer);
-    buffer = "";
+    const req = JSON.parse(line);
     const result = handle(req);
     if (result !== null) {
       send({ jsonrpc: "2.0", id: req.id, result });
     }
-  } catch {
-    // incomplete JSON, keep buffering
+  } catch (e) {
+    // ignore parse errors
   }
 });
